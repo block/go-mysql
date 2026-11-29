@@ -52,8 +52,9 @@ type Server struct {
 
 	// MaxAllowedPacket bounds the payload of a single inbound packet, as MySQL's
 	// max_allowed_packet does: a client over it gets ER_NET_PACKET_TOO_LARGE and
-	// is disconnected. Assign it during setup; it is read on every accept without
-	// synchronisation, and 0 or less means unlimited.
+	// is disconnected. It also bounds each prepared-statement parameter's
+	// COM_STMT_SEND_LONG_DATA, as in MySQL. Assign it during setup; it is read
+	// without synchronisation, and 0 or less means unlimited.
 	MaxAllowedPacket int
 }
 
